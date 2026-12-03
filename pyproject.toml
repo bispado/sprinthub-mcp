@@ -1,0 +1,39 @@
+[project]
+name = "sprinthub-mcp"
+dynamic = ["version"]
+description = "Servidor MCP (Model Context Protocol) para a API do CRM SprintHub"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.3,<3", "httpx>=0.27,<1"]
+keywords = ["mcp", "sprinthub", "crm", "claude", "llm"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "anyio>=4"]
+
+[project.urls]
+Homepage = "https://github.com/bispado/sprinthub-mcp"
+Issues = "https://github.com/bispado/sprinthub-mcp/issues"
+"API do SprintHub" = "https://docs.sprinthub.com/en/topics/api"
+
+[project.scripts]
+sprinthub-mcp = "sprinthub_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sprinthub_mcp"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sprinthub_mcp.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
